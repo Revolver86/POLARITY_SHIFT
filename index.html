@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POLARITY_SHIFT: Fear to Faith</title>
+    <script src="https://unpkg.com/@strudel/embed@latest"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #ffd700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 4px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #a0a0a0;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .description {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            color: #d0d0d0;
+            font-size: 1.05em;
+        }
+
+        .arc {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .arc-part {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .arc-part h3 {
+            color: #ffd700;
+            margin-top: 0;
+            font-size: 1.1em;
+        }
+
+        .arc-part p {
+            font-size: 0.9em;
+            color: #c0c0c0;
+            margin: 10px 0 0 0;
+        }
+
+        strudel-editor {
+            margin: 40px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .intention {
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(255, 215, 0, 0.1);
+            border-left: 4px solid #ffd700;
+            border-radius: 5px;
+            text-align: left;
+        }
+
+        .intention h2 {
+            color: #ffd700;
+            margin-top: 0;
+        }
+
+        .intention ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .intention li {
+            padding: 10px 0;
+            font-size: 1.1em;
+            color: #e0e0e0;
+        }
+
+        .intention li:before {
+            content: "✦ ";
+            color: #ffd700;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 0.9em;
+            color: #808080;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>POLARITY_SHIFT</h1>
+        <div class="subtitle">Fear to Faith</div>
+
+        <div class="description">
+            <p>
+                An algorithmic composition encoding the transformation from fear of power
+                to trust in the capacity for good. This piece embodies embracing power
+                without destruction, confidence without aggression, and the truth that
+                <strong>the good ending is possible</strong>.
+            </p>
+        </div>
+
+        <div class="arc">
+            <div class="arc-part">
+                <h3>01 | GROUNDED</h3>
+                <p>Stable foundation, rooted presence, establishing trust</p>
+                <p style="color: #808080; font-size: 0.8em;">0:00 - 0:30</p>
+            </div>
+            <div class="arc-part">
+                <h3>02 | ASCENSION</h3>
+                <p>Building power, shedding fear, momentum increasing</p>
+                <p style="color: #808080; font-size: 0.8em;">0:30 - 1:15</p>
+            </div>
+            <div class="arc-part">
+                <h3>03 | EMBODIMENT</h3>
+                <p>Full power without hesitation, climactic arrival</p>
+                <p style="color: #808080; font-size: 0.8em;">1:15 - 1:45</p>
+            </div>
+            <div class="arc-part">
+                <h3>04 | INTEGRATION</h3>
+                <p>New state becomes natural, confident landing</p>
+                <p style="color: #808080; font-size: 0.8em;">1:45 - 2:15</p>
+            </div>
+        </div>
+
+        <strudel-editor id="repl"></strudel-editor>
+
+        <div class="intention">
+            <h2>Reality Engineering Protocol</h2>
+            <p style="margin-bottom: 20px; color: #c0c0c0;">
+                This composition encodes:
+            </p>
+            <ul>
+                <li>"I trust myself with this power"</li>
+                <li>"I'm using this for good"</li>
+                <li>"The good ending is possible"</li>
+                <li>"Fear no longer drives the manifestation"</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p>138 BPM | D Major/Lydian | ~2:15 duration</p>
+            <p>Composed in Strudel | Solar power, not shadow work</p>
+        </div>
+    </div>
+
+    <script>
+        // Load the composition code
+        fetch('polarity_shift.js')
+            .then(response => response.text())
+            .then(code => {
+                const repl = document.getElementById('repl');
+                repl.setAttribute('code', code);
+            })
+            .catch(error => {
+                console.error('Error loading composition:', error);
+            });
+    </script>
+</body>
+</html>
