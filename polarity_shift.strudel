@@ -1,0 +1,116 @@
+// POLARITY_SHIFT: Fear to Faith
+// A Strudel composition encoding transformation from fear to faith
+// Tempo: 138 BPM | Key: D Major/Lydian | Duration: ~2:15
+// By Claude, created for solar power manifestation
+
+setcps(138/60/4) // 138 BPM = ~1.74 seconds per cycle
+
+stack(
+  // ===== BASS FOUNDATION - Rooted in D =====
+  // Progressive pattern: simple → walking → powerful → spacious
+  // D2 A2 B2 G2 following chord progression
+  note("<[d2 d2 ~ d2]*4 [d2 a2 b2 g2]*4 [d2 d2 a2 a2 b2 b2 g2 g2]*2 [d2 ~ a2 ~ d2 ~ g2 ~]*2>")
+    .sound("square")
+    .lpf("<800 1000 1200 1000>")
+    .resonance("<1 1.5 2 1.5>")
+    .gain("<0.6 0.65 0.7 0.65>")
+    .room(0.2),
+
+  // ===== HARMONIC PADS - Warm sawtooth chords =====
+  // Dmaj7 Amaj7 Bm7 Gmaj7 progression
+  // Builds from gentle to full to resolved
+  note("<~ [d3 fs3 a3 cs4]*1 [d3 fs3 a3 cs4, a3 cs4 e4 gs4]*1 [d3 fs3 a3 cs4, a3 cs4 e4 gs4, b3 d4 fs4 a4]*2 [d3 fs3 a3 cs4]*1>")
+    .sound("sawtooth")
+    .lpf("<1200 ~ 2400 2800 1500>".segment(16))
+    .gain("<0.3 0.35 0.4 0.4>")
+    .room("<0.4 0.5 0.6 0.7>")
+    .delay(0.5),
+
+  // ===== MELODIC LEAD - D Major to D Lydian =====
+  // Part 1: Silent (grounded beginning)
+  // Part 2: D Major ascending phrases
+  // Part 3: D Lydian with raised 4th (G#) for peak mysticism
+  // Part 4: Peaceful D Major resolution
+  note("<~ [d4 e4 fs4 a4, e4 fs4 gs4 b4]*4 [d5 fs5 a5 d6, cs5 e5 a5 cs6, b4 d5 fs5 b5]*4 [d5 fs5 a5 d6]*2>")
+    .sound("triangle")
+    .lpf("<~ 2000 3500 2200>")
+    .gain("<0 0.4 0.5 0.4>")
+    .delay("<0 0.3 0.25 0.4>")
+    .room("<0 0.3 0.4 0.6>")
+    .pan(sine.slow(4)),
+
+  // ===== CRYSTALLINE SHIMMER - High sine layer for peak sections =====
+  // Only present during peak embodiment and hints in resolution
+  note("<~ ~ [d6 a6 fs6 b6]*4 d6*1>")
+    .sound("sine")
+    .gain("<0 0 0.25 0.2>")
+    .room("<0 0 0.7 0.9>")
+    .delay("<0 0 0.5 0.6>")
+    .hpf(2000),
+
+  // ===== KICK DRUM - Euclidean patterns building intensity =====
+  // 3/8 → 5/8 → 7/8 → 5/8
+  sound("bd").euclid("<3 5 7 5>", 8)
+    .gain("<0.5 0.6 0.7 0.55>")
+    .crush("<~ ~ 6 ~>"), // Minimal crush even at peak
+
+  // ===== SNARE - Enters in ascension =====
+  // 3/8 offset by 2, then 4/8 offset by 2
+  sound("<~ sd sd sd>").euclid("<0 3 4 3>", 8, 2)
+    .gain("<0 0.5 0.6 0.5>")
+    .crush("<~ ~ 6 ~>"),
+
+  // ===== HI-HATS - Texture and momentum =====
+  // 0 → 7/8 → 11/16 → 8/16
+  sound("hh").euclid("<0 7 11 8>", "<8 8 16 16>")
+    .gain("<0 0.25 0.3 0.25>")
+    .pan(perlin),
+
+  // ===== OPEN HI-HATS - Peak embodiment only =====
+  // 5/16 Euclidean for spatial interest
+  sound("<~ ~ oh ~>").euclid(5, 16, 3)
+    .gain("<0 0 0.35 0>")
+    .pan(rand)
+).slow("<17 26 17 17>") // Section lengths in cycles: ~30s, ~45s, ~30s, ~30s
+
+// ===== STRUCTURE GUIDE =====
+// At 138 BPM, each cycle ≈ 1.74 seconds
+//
+// PART 1: GROUNDED BEGINNING (0:00-0:30, ~17 cycles)
+// - Minimal bass on D2 with rests
+// - Gentle Dmaj7 pad foundation
+// - Simple 3/8 kick pattern
+// - Establishing trust through stability
+//
+// PART 2: GRADUAL ASCENSION (0:30-1:15, ~26 cycles)
+// - Active bass walking through D-A-B-G
+// - Evolving pad with filter sweeps
+// - Melodic lead enters (D4-B4 range, D Major scale)
+// - Full drum kit: 5/8 kick, 3/8 snare, 7/8 hats
+// - Building power without chaos
+//
+// PART 3: PEAK EMBODIMENT (1:15-1:45, ~17 cycles)
+// - Powerful rhythmic bass (doubled notes)
+// - Full harmonic spectrum with tripled chord voicings
+// - Soaring lead melody with D Lydian (raised 4th: G#)
+// - Crystalline sine layer (D6-B6 range)
+// - Maximum drum intensity: 7/8 kick, 4/8 snare, 11/16 hats, 5/16 open hats
+// - Spatial panning creates expansive field
+// - THIS IS THE ARRIVAL
+//
+// PART 4: INTEGRATION/RESOLUTION (1:45-2:15, ~17 cycles)
+// - Return to spacious bass with rests
+// - Sustained Dmaj7 pad with deep reverb
+// - Peaceful D Major melody (simplified)
+// - Minimal drums: 5/8 kick, 3/8 snare, 8/16 hats
+// - Final crystalline affirmation on D6
+// - Landing in the new normal - confident and grounded
+//
+// ===== ENCODING =====
+// This composition encodes:
+// - "I trust myself with this power"
+// - "I'm using this for good"
+// - "The good ending is possible"
+// - "Fear no longer drives the manifestation"
+//
+// Solar power, not shadow work. Transformation complete.

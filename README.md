@@ -90,7 +90,7 @@ Simply open `index.html` in a modern web browser. The player includes:
 ### Option 2: Strudel REPL
 
 1. Visit [strudel.cc](https://strudel.cc)
-2. Open `polarity_shift.js`
+2. Open `polarity_shift.strudel`
 3. Copy the entire code
 4. Paste into the Strudel editor
 5. Press **Ctrl+Enter** (or **Cmd+Enter** on Mac) to play
