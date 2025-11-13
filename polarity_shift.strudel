@@ -55,8 +55,8 @@ stack(
     .crush("<~ ~ 6 ~>"), // Minimal crush even at peak
 
   // ===== SNARE - Enters in ascension =====
-  // 3/8 offset by 2, then 4/8 offset by 2
-  sound("<~ sd sd sd>").euclid("<0 3 4 3>", 8, 2)
+  // Backbeat pattern on 2 and 4
+  sound("<~ [~ sd]*4 [~ sd]*4 [~ sd]*4>")
     .gain("<0 0.5 0.6 0.5>")
     .crush("<~ ~ 6 ~>"),
 
@@ -68,7 +68,7 @@ stack(
 
   // ===== OPEN HI-HATS - Peak embodiment only =====
   // 5/16 Euclidean for spatial interest
-  sound("<~ ~ oh ~>").euclid(5, 16, 3)
+  sound("<~ ~ oh ~>").euclid(5, 16)
     .gain("<0 0 0.35 0>")
     .pan(rand)
 ).slow("<17 26 17 17>") // Section lengths in cycles: ~30s, ~45s, ~30s, ~30s
